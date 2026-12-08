@@ -1,0 +1,7 @@
+# The final graph is connected.
+A <-> B
+C <-> D
+
+B <-> C
+B <-> A
+C <-> B
