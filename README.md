@@ -8,12 +8,14 @@ When Archer publishes the template, select **Use this template > Create a new re
 
 ## Complete the build
 
-Write today's code in `src/MapDriver.java`, inside `build(MAP map)`.
+Write today's code in `src/MapDriver.java`.
 
-1. Complete TODO 1. Replace the three `null` values with Scanner calls that read the first name, the arrow, and the second name.
-2. Complete TODO 2. Add one statement that connects the supplied `first` and `second` Node objects.
+1. Complete TODO 1 in `build`. Replace the three `null` values with Scanner calls that read the first name, the arrow, and the second name.
+2. Complete TODO 2, `find(current, name)`. It returns the node named `name` that can be reached from `current`, or `null`.
+3. Complete TODO 3, `clearVisited(current)`. It removes the visit marks that `find` leaves.
+4. Complete TODO 4 in `build`. Search from `start` for each name, create a node only when the search finds none, and connect `first` and `second`.
 
-Keep the supplied loop, checks, node lookup, and return statement. `MAP.java`, `Node.java`, `GraphView.java`, and `GraphTests.java` are complete supplied code. Read [the class reference](API.md). Students do not need to change these files.
+Keep the supplied loop, checks, start node, and return statement. `MAP.java`, `Node.java`, `GraphView.java`, and `GraphTests.java` are complete supplied code. Read [the class reference](API.md). Students do not need to change these files.
 
 The unfinished starter compiles, but its build stops with an error. It generates no graph until construction checks pass.
 
@@ -23,7 +25,7 @@ The unfinished starter compiles, but its build stops with an error. It generates
 ./run.sh view
 ```
 
-Run `test1` first. Both checks must pass. Then build the practice file and open the viewer. The tests cover exact neighbors, both directions, a cycle, arbitrary file order, and repeated borders.
+Run `test1` first. Both checks must pass. Then build the practice file and open the viewer. The tests cover exact neighbors, both directions, a cycle, a new region in either position, repeated and reversed borders, one object per region name, and cleared visit marks.
 
 Open `http://localhost:8000/graph.html`. In Codespaces, open port **8000** from the Ports panel. Keep the server terminal running. Use a second terminal for later builds. Reload after each successful build. If the port is busy, use the existing server.
 
@@ -31,7 +33,7 @@ A failed build removes the previous generated graph. An already open browser pag
 
 ## Make your map
 
-Draw a connected paper map. Label each region. Use one connected piece per region. Replace the example in `maps/my-map.txt` with your map's borders. Write one `A <-> B` connection per line.
+Draw a connected paper map. Label each region. Use one connected piece per region. Replace the example in `maps/my-map.txt` with your map's borders. Write one `A <-> B` connection per line. Each line after the first must include a region from an earlier line. Start at one region and add borders outward from the regions already written.
 
 ```bash
 ./run.sh build maps/my-map.txt

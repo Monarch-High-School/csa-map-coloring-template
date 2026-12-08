@@ -2,7 +2,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Supplied. Draws the actual objects registered during student construction. */
+/** Supplied. Draws the actual objects reachable from the student's start node. */
 public final class GraphView {
     private GraphView() { }
     private static String escape(String text) {

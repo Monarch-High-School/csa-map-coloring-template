@@ -1,7 +1,8 @@
-# The final graph is connected.
+# Each line after the first includes a region from an earlier line.
+# A new region can be the first name or the second name.
 A <-> B
-C <-> D
-
-B <-> C
-B <-> A
 C <-> B
+
+D <-> C
+B <-> A
+C <-> D

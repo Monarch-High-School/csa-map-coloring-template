@@ -12,6 +12,13 @@ public class GraphTests {
                 directions += map.getNode(i).getNeighborCount();
             if (directions != 2 * expectedEdges) throw new IllegalStateException("Wrong connection count.");
             System.out.println("PASS " + filename + ": exact neighbors, both directions, connected graph.");
+        } catch (StackOverflowError ex) {
+            failed++;
+            System.out.println("FAIL " + filename + ": find or clearVisited did not stop. Check its base cases and visit marks.");
+        } catch (NullPointerException ex) {
+            failed++;
+            System.out.println("FAIL " + filename + ": " + ex.getMessage()
+                + ". Before the first line, start is null. A search can also return null.");
         } catch (Exception ex) {
             failed++;
             System.out.println("FAIL " + filename + ": " + ex.getMessage());

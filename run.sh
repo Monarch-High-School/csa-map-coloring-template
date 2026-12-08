@@ -21,7 +21,7 @@ if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/javac" ]; then
 elif [ -x /opt/homebrew/opt/openjdk/bin/javac ] && [ "$(uname -s)" = "Darwin" ]; then
     export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 fi
-javac --release 17 -encoding UTF-8 -d out src/*.java
+javac -g --release 17 -encoding UTF-8 -d out src/*.java
 case "$1" in
     test1) exec java -cp out GraphTests ;;
     build) exec java -cp out MapDriver "$@" ;;

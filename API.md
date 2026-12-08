@@ -7,7 +7,16 @@
 | `map.hasNext()` | Whether another connection line remains. |
 | `map.next()` | Returns the next connection line and advances the reader. |
 
-Complete the two TODO tasks inside `MapDriver.build`. A `Scanner` reads the three tokens from each line. The supplied code then makes `first` and `second` available as Node references. Your connection statement must join these nodes.
+Complete four TODO tasks in `src/MapDriver.java`:
+
+| Task | Responsibility |
+|---|---|
+| TODO 1, in `build` | A `Scanner` reads the three tokens from each line. |
+| TODO 2, `find(current, name)` | Returns the node named `name` that can be reached from `current`, or `null`. It marks each node it reaches as visited and does not search from a visited node again. `current` is `null` before the first line. |
+| TODO 3, `clearVisited(current)` | Sets visited to false on every node that `find` marked. `current` can be `null`. |
+| TODO 4, in `build` | Gives `first` and `second` their Node objects and connects them. Search from `start` for each name. Call `clearVisited(start)` after each search. Create a new Node only when `find` returns `null`. |
+
+The supplied code remembers the first line's first node as `start`. A completed map is represented by that one node reference. Keep the supplied checks and return statement in `build`.
 
 `Node` is one implementation of a region. Its storage is supplied code.
 
@@ -23,12 +32,12 @@ Complete the two TODO tasks inside `MapDriver.build`. A `Scanner` reads the thre
 | `node.isVisited()` | Returns its visit mark. |
 | `node.setVisited(value)` | Changes its visit mark. |
 
-A completed map is represented by a reference to one node. Keep the supplied return statement in `build`.
-
 ## Input files
 
 Use the `.txt` extension. Each line has two different names and `<->`, separated by spaces or tabs. For example: `A <-> B`.
 
-Names are case-sensitive. Use letters, digits, underscores or hyphens. Blank lines and whole-line comments starting with `#` are permitted. Connections can appear in any order. Duplicate and reversed connections have no extra effect. Each file must describe one connected graph with no isolated nodes.
+Each line after the first must include a region from an earlier line. Then a search from `start` can reach every region that is already on the map. MAP stops with the line number when a line breaks this rule. Move that line after a line that names one of its regions.
+
+Names are case-sensitive. Use letters, digits, underscores or hyphens. Blank lines and whole-line comments starting with `#` are permitted. Duplicate and reversed connections have no extra effect. Each file must describe one connected graph with no isolated nodes.
 
 `Scanner connection = new Scanner(line);` creates a Scanner for one line. Use the Scanner documentation to find the method that reads its next token. MAP handles opening the file.
