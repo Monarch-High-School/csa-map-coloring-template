@@ -11,8 +11,8 @@ case "${1:-}" in
         exec python3 -m http.server 8000 --bind 0.0.0.0 --directory output
         ;;
     test)
-        if [ "$#" -ne 2 ] || ! [[ "$2" =~ ^([0-8]|all)$ ]]; then
-            echo "Use ./run.sh test N, where N is 0 through 8, or ./run.sh test all." >&2
+        if [ "$#" -ne 1 ]; then
+            echo "Run the full test suite with ./run.sh test (no extra arguments)." >&2
             exit 1
         fi
         ;;
@@ -22,7 +22,7 @@ case "${1:-}" in
             exit 1
         fi
         ;;
-    *) echo "Use ./run.sh test N, build FILE, four FILE, or view." >&2; exit 1 ;;
+    *) echo "Use ./run.sh test, build FILE, four FILE, or view." >&2; exit 1 ;;
 esac
 mkdir -p out output
 # A failed build must not leave an old graph. Tests do not replace the last successful display.
@@ -34,6 +34,6 @@ elif [ -x /opt/homebrew/opt/openjdk/bin/javac ] && [ "$(uname -s)" = "Darwin" ];
 fi
 javac -g --release 17 -encoding UTF-8 -d out src/*.java
 case "$1" in
-    test) exec java -cp out CheckpointTests "$2" ;;
+    test) exec java -cp out CheckpointTests ;;
     build|four) exec java -cp out MapDriver "$@" ;;
 esac
