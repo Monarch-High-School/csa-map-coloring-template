@@ -1,5 +1,7 @@
 # Supplied classes
 
+`MAP.java` is complete and ready to use. It handles file reading, input checks and name lookup. Use its methods without changing the class. Put the graph-construction loop in `MapDriver.build`.
+
 `Node` is one implementation of a region. Its private neighbor storage is support code. Use ordinary indexed `for` loops.
 
 | Call | Result |

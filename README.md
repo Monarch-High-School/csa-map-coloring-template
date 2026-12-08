@@ -14,6 +14,8 @@ When Archer publishes the template, select **Use this template > Create a new re
 
 ## Day 1: construct the graph
 
+`src/MAP.java` is complete supplied code. Use it without changes. Write today's code only in `build` in `src/MapDriver.java`.
+
 Read [the supplied API](API.md). Complete `build` in `src/MapDriver.java`. Use `map.hasNext()` and `map.next()` in a `while` loop. A line looks like `A <-> B`. Obtain both named nodes and connect them. Return the starting node.
 
 ```bash

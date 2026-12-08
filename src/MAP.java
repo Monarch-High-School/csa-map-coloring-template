@@ -2,7 +2,10 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-/** Supplied file reader and temporary name lookup. It does not connect nodes. */
+/** Complete supplied file reader and temporary name lookup. Use without changes.
+ * Write the graph-construction loop in MapDriver.build, not in this class.
+ * This class provides lines and named objects; the student loop connects them.
+ */
 public class MAP {
     private String[] lines = new String[16];
     private int lineCount = 0;
