@@ -1,60 +1,47 @@
-# Map Coloring
+# Build the Graph — December 8
 
-Three class lessons use the same repository. Keep your work in this copy each day.
-
-| Class | Code you write | What you check |
-|---|---|---|
-| December 8 | `MapDriver.build` | Paper map, connection file and displayed graph agree. |
-| December 9 | Search and four-color methods in `Solver` | Every node has a color from 1 through 4. Every edge joins different colors. |
-| December 11 | Three-color method and calls in `StudentTests` | Correct yes/no decisions on examples with known answers. |
+Today's goal: paper map → connection file → Node objects → graph display → visual check.
 
 ## Open your copy
 
-When Archer publishes the template, select **Use this template > Create a new repository**. Choose **Monarch-High-School** as Owner. Use `map-coloring-YOUR-GITHUB-USERNAME` and **Private**. Keep **Include all branches** off. If your copy already exists, continue in it. Open that copy in Codespaces or local VS Code. Give Archer its repository link. This review copy has no published GitHub URL yet.
+When Archer publishes the template, select **Use this template > Create a new repository**. Choose **Monarch-High-School** as Owner. Use `map-coloring-YOUR-GITHUB-USERNAME` and **Private**. Keep **Include all branches** off. If your copy already exists, continue in it. Open that copy in Codespaces or local VS Code. Give Archer its repository link. This local review copy is not yet published.
 
-## Day 1: construct the graph
+## Complete the build
 
-`src/MAP.java` is complete supplied code. Use it without changes. Write today's code only in `build` in `src/MapDriver.java`.
+Write today's code in `src/MapDriver.java`, inside `build(MAP map)`.
 
-Read [the supplied API](API.md). Complete the construction loop in `build` in `src/MapDriver.java`. Use `map.hasNext()` and `map.next()` in a `while` loop. A line looks like `A <-> B`. Connect the regions described by each line. Keep the supplied return statement.
+1. Complete TODO 1. Replace the three `null` values with Scanner calls that read the first name, the arrow, and the second name.
+2. Complete TODO 2. Add one statement that connects the supplied `first` and `second` Node objects.
+
+Keep the supplied loop, checks, node lookup, and return statement. `MAP.java`, `Node.java`, `GraphView.java`, and `GraphTests.java` are complete supplied code. Read [the class reference](API.md). Students do not need to change these files.
+
+The unfinished starter compiles, but its build stops with an error. It generates no graph until construction checks pass.
 
 ```bash
-./run.sh build maps/practice.map
+./run.sh test1
+./run.sh build maps/practice.txt
 ./run.sh view
 ```
 
-Open `http://localhost:8000/graph.html`. In Codespaces, open port **8000** from the Ports panel. Keep this server terminal running. Use a second terminal for later runs. Reload the page after each run. If port 8000 is busy, use the existing server instead of starting another.
+Run `test1` first. Both checks must pass. Then build the practice file and open the viewer. The tests cover exact neighbors, both directions, a cycle, arbitrary file order, and repeated borders.
 
-The viewer draws the Node objects your code constructs. It does not draw the input file for you. Drag nodes to inspect connections. The neighbor table shows every constructed connection. A correct display cannot prove that your file matches your paper map. Check both steps.
+Open `http://localhost:8000/graph.html`. In Codespaces, open port **8000** from the Ports panel. Keep the server terminal running. Use a second terminal for later builds. Reload after each successful build. If the port is busy, use the existing server.
 
-Create `maps/my-map.map` from your own connected paper map. Load it and compare every border. Run `./run.sh test1` for additional feedback. A failure is information for revision.
+A failed build removes the previous generated graph. An already open browser page may still show its old drawing. Read the terminal result and reload the page. The `view` command stops if no successful build is available.
 
-## Day 2: find a four-coloring
+## Make your map
 
-Complete `findUncolored`, `canUseColor` and `colorFour` in `src/Solver.java`. The supplied `fourColor` wrapper clears colors before each full run. Clear visit marks before each new traversal inside the search. Color 0 means uncolored. Use indexed `for` loops for neighbors and candidate colors.
-
-```bash
-./run.sh test2
-./run.sh four maps/practice.map
-./run.sh four maps/switzerland.map
-```
-
-The supplied tests use prebuilt graphs independently of `MapDriver.build`. This lets you work on recursion if your loader needs more time. The interactive viewer still uses your own loader. Your teacher can supply a Day 1 recovery file while preserving your earlier work.
-
-## Day 3: decide whether three colors suffice
-
-Complete `colorThree`. The supplied `threeColor` wrapper clears the earlier four-color result first. A successful search leaves a valid coloring. An unsuccessful search returns false and clears attempted colors.
+Draw a connected paper map. Label each region. Use one connected piece per region. Replace the example in `maps/my-map.txt` with your map's borders. Write one `A <-> B` connection per line.
 
 ```bash
-./run.sh test3
-./run.sh three maps/practice.map
-./run.sh three maps/four-required.map
-./run.sh student-tests
+./run.sh build maps/my-map.txt
 ```
 
-Create two new connected map files. Explain why one permits three colors and the other requires four. Add both calls in `src/StudentTests.java`, such as `check("maps/my-yes.map", true);`. Use different examples from the supplied tests. Tests check valid colorings, not one exact choice of colors.
+Reload the viewer. Drag nodes to inspect the connections. Compare every paper border with the text file. Then compare every text-file connection with the graph and its neighbor table. Check for missing and extra connections.
 
-## Save each class's work
+The viewer draws the objects your code constructs. A successful build proves that those objects match the file. You must still check that the file matches your paper map.
+
+## Save today's work
 
 ```bash
 git status
@@ -63,10 +50,8 @@ git commit -m "Build the graph"
 git push
 ```
 
-Use a message that describes that day's work. Confirm the new commit appears on your private GitHub repository. Generated `out/` and `output/` files stay outside commits. No points, rubric or separate project deadline applies to these lessons.
+Confirm that your new commit appears on your private GitHub repository. Generated `out/` and `output/` files stay outside commits.
 
 ## Environment
 
-Java 17 or later and Python 3 are required. The supplied Codespaces configuration requests Java 21 and Python 3.12. Local compilation targets Java 17. A fresh local copy is tested; a student-account Codespaces run remains a classroom check.
-
-See [map sources](maps/SOURCES.md) for the Switzerland fixture.
+Java 17 or later and Python 3 are required. The supplied Codespaces configuration requests Java 21 and Python 3.12. Local compilation targets Java 17. Student-account Codespaces execution remains a classroom check.
