@@ -4,7 +4,7 @@ Work through the eight TODOs in order. Run the full test suite after each change
 
 ## Open your copy
 
-When Archer publishes the template, select **Use this template > Create a new repository**. Choose **Monarch-High-School** as Owner. Use `map-coloring-YOUR-GITHUB-USERNAME` and **Private**. Keep **Include all branches** off. If your copy already exists, continue in it. Open that copy in Codespaces or local VS Code. Give Archer its repository link. This local review copy is not yet published.
+Open the Map Coloring template link provided in class. Select **Use this template > Create a new repository**. Choose **Monarch-High-School** as Owner. Use `map-coloring-YOUR-GITHUB-USERNAME` and **Private**. Keep **Include all branches** off. If your copy already exists, continue in it. Open that copy in Codespaces or local VS Code. Give Archer its repository link.
 
 ## What exists at the start
 
