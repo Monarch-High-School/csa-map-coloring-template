@@ -1,6 +1,6 @@
 # Supplied classes
 
-`MAP.java` is complete and ready to use. It handles file reading, input checks and name lookup. Use its methods without changing the class. Put the graph-construction loop in `MapDriver.build`.
+`MAP.java` is complete and ready to use. It handles file reading and input checks. Use `hasNext()` and `next()` without changing the class. Put the graph-construction loop in `MapDriver.build`.
 
 `Node` is one implementation of a region. Its private neighbor storage is support code. Use ordinary indexed `for` loops.
 
@@ -18,12 +18,10 @@
 | `new MAP(filename)` | Reads and checks the input file. It does not construct connections. |
 | `map.hasNext()` | Whether another connection line remains. |
 | `map.next()` | Next nonblank connection line. Advances the reader. |
-| `map.getOrCreateNode(name)` | Existing object for this name, or a new object. |
-| `map.getStartNode()` | First created node, or null before any node exists. |
 | `NodeTools.clearVisited(start)` | Clears visit marks throughout the connected graph. Preserves colors. |
 | `NodeTools.clearColors(start)` | Clears colors. Preserves visit marks. |
 
-A completed map is represented by a reference to one node. `MAP` provides temporary file reading and name lookup. It is not the recursive solver's graph representation.
+A completed map is represented by a reference to one node. `MAP` supplies the input lines for construction.
 
 Names are case-sensitive. Use letters, digits, underscores or hyphens. Each line has two different names and `<->`, separated by spaces or tabs. Blank lines and whole-line comments starting with `#` are permitted. Duplicate and reversed connections have no extra effect. Files can list connections in any order. Our map files describe one connected graph with no isolated nodes. Not every possible graph represents a geographic map.
 

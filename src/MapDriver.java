@@ -6,7 +6,6 @@ public class MapDriver {
         // TODO: while (map.hasNext()) { ... }
         // map.next() gives one line such as "A <-> B".
         // Use a Scanner on that line. Read the two names and the arrow.
-        // map.getOrCreateNode(name) gives the same object for a repeated name.
         // first.connect(second) adds both directions.
         return map.getStartNode();
     }
