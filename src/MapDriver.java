@@ -3,83 +3,81 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class MapDriver {
-    /** Today's work: complete TODO 1 and TODO 4 in build, then TODO 2 and TODO 3 below it. */
-    public static Node build(MAP map) {
-        Node start = null;
-        while (map.hasNext()) {
-            String line = map.next();
-            Scanner connection = new Scanner(line);
+    public static String[] readConnection(String line) {
+        Scanner connection = new Scanner(line);
+        // TODO 1: Read the first name, arrow, and second name with this Scanner.
+        String firstName = null;
+        String border = null;
+        String secondName = null;
+        connection.close();
 
-            // TODO 1: Replace each null with a call that reads the next token.
-            // Read the first name, the <-> symbol, then the second name.
-            String firstName = null;
-            String border = null;
-            String secondName = null;
-            connection.close();
-
-            // Supplied check. Keep this code unchanged.
-            if (firstName == null || border == null || secondName == null)
-                throw new IllegalStateException("Build is incomplete: finish TODO 1 in src/MapDriver.java.");
-            if (!border.equals("<->"))
-                throw new IllegalStateException("Read all three tokens in order: first name, <->, second name.");
-
-            // TODO 4: Give first and second their Node objects, then connect them.
-            // Search the map from start with find. Call clearVisited(start) after each search.
-            // Create a new Node only when find returns null.
-            Node first = null;
-            Node second = null;
-
-            // END TODO 4
-
-            // Supplied check and start node. Keep this code unchanged.
-            if (first == null || second == null)
-                throw new IllegalStateException("Build is incomplete: finish TODO 4 in src/MapDriver.java.");
-            if (start == null) start = first;
-        }
-        // Supplied return. A map is represented by a reference to one node.
-        return start;
+        // Supplied checks and return.
+        if (firstName == null || border == null || secondName == null)
+            throw new IllegalStateException("Complete TODO 1 in MapDriver.readConnection.");
+        if (!border.equals("<->"))
+            throw new IllegalStateException("Read the three tokens in order: first name, <->, second name.");
+        return new String[] {firstName, border, secondName};
     }
 
-    /** TODO 2: Return the node named name that can be reached from current.
-     * Return null when no reachable node has that name.
-     * Mark each node visited when you reach it. Do not search from a visited node again.
-     * current is null before the first line, when the map has no nodes yet.
-     */
     public static Node find(Node current, String name) {
+        // TODO 2: Return the named node, or null. Stop at null or a visited node.
+        // Mark before checking the name. Search neighbors with an indexed loop.
         return null;
     }
 
-    /** TODO 3: Set visited to false on every node that find marked.
-     * current can be null. Stop at a node that is already unmarked.
-     */
     public static void clearVisited(Node current) {
+        // TODO 3: Stop at null or an unmarked node. Clear this mark, then its neighbors' marks.
     }
 
-    /** Supplied driver. Edit only the TODO tasks above. */
+    public static Node build(MAP map) {
+        Node start = null;
+        while (map.hasNext()) {
+            String[] parts = readConnection(map.next());
+            String firstName = parts[0];
+            String secondName = parts[2];
+
+            // TODO 4: Find each named node from start. Clear marks after each search.
+            // Create a Node only when its search returns null. Connect first and second.
+            Node first = null;
+            Node second = null;
+            // END TODO 4
+
+            // Supplied check and starting reference.
+            if (first == null || second == null)
+                throw new IllegalStateException("Complete TODO 4 in MapDriver.build.");
+            if (start == null) start = first;
+        }
+        return start;
+    }
+
+    /** Supplied driver. Complete only the numbered TODOs above and in Solver.java. */
     public static void main(String[] args) {
         try {
             Files.deleteIfExists(Path.of("output/graph.html"));
-            if (args.length != 2 || !args[0].equals("build"))
-                throw new IllegalArgumentException("Usage: ./run.sh build maps/practice.txt");
+            if (args.length != 2 || (!args[0].equals("build") && !args[0].equals("four")))
+                throw new IllegalArgumentException("Usage: ./run.sh build|four maps/practice.txt");
             MAP map = new MAP(args[1]);
             Node start = build(map);
             map.validateBuild(start);
-            GraphView.write(map, "output/graph.html", "Graph construction checks passed. Compare this graph with your paper map.");
-            System.out.println("Build checks passed. Wrote output/graph.html.");
-            System.out.println("Run ./run.sh view and open port 8000. Reload after each successful build.");
+            String message = "Graph built. Compare the file and display with your paper map.";
+            if (args[0].equals("four")) {
+                if (!Solver.fourColor(start))
+                    throw new IllegalStateException("No four-coloring found. Check the graph and TODO 8.");
+                map.validateColoring(4);
+                message = "Four-coloring checked. Every region is colored and every border joins different colors.";
+            }
+            GraphView.write(map, "output/graph.html", message);
+            System.out.println(message);
+            System.out.println("Wrote output/graph.html. Run ./run.sh view and open port 8000.");
         } catch (StackOverflowError ex) {
-            System.err.println("BUILD STOPPED: find or clearVisited did not stop. Check its base cases and visit marks.");
-            System.err.println("No graph was generated. Fix the problem, then run build again.");
-            System.exit(1);
-        } catch (NullPointerException ex) {
-            System.err.println("BUILD STOPPED: " + ex.getMessage() + ".");
-            System.err.println("Before the first line, start is null. A search can also return null.");
-            System.err.println("No graph was generated. Fix the problem, then run build again.");
-            System.exit(1);
+            fail("A recursive method did not stop. Check base cases and visit marks.");
         } catch (Exception ex) {
-            System.err.println("BUILD STOPPED: " + ex.getMessage());
-            System.err.println("No graph was generated. Fix the problem, then run build again.");
-            System.exit(1);
+            fail(ex.getMessage());
         }
+    }
+    private static void fail(String message) {
+        System.err.println("STOPPED: " + message);
+        System.err.println("No graph was generated. Fix the problem, then run again.");
+        System.exit(1);
     }
 }

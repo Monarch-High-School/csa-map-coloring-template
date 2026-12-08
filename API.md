@@ -1,22 +1,23 @@
-# Supplied classes for today
+# Supplied code and student methods
 
-`MAP.java` is complete. Use it without changes. It opens and checks your input file. The supplied loop in `src/MapDriver.java` uses these calls:
+`MAP.java`, `Node.java`, `GraphView.java`, `ColorTools.java`, and `CheckpointTests.java` are supplied. Do not edit them. The file loop, starting-node reference, command-line driver, and full-run coloring wrapper are also supplied.
 
-| Call | Result |
+The eight TODOs appear in dependency order in `MapDriver.java` and `Solver.java`.
+
+| Method | Contract |
 |---|---|
-| `map.hasNext()` | Whether another connection line remains. |
-| `map.next()` | Returns the next connection line and advances the reader. |
+| TODO 1: `MapDriver.readConnection(line)` | Returns the three Scanner tokens in the supplied array: first name, arrow, second name. |
+| TODO 2: `MapDriver.find(current, name)` | Returns the same named Node object reachable from current, or null. Stops at null or visited nodes. Marks before checking the name. |
+| TODO 3: `MapDriver.clearVisited(current)` | Clears marks left by a search. Stops at null or an unmarked node. Preserves colors. |
+| TODO 4: `MapDriver.build(map)` | Reuses existing nodes, creates missing nodes, and connects both names on each line. Clears marks after each search. Returns the supplied starting reference. |
+| TODO 5: `Solver.canUseColor(node, color)` | Returns whether no neighbor uses the candidate color. Does not change colors. |
+| TODO 6: `Solver.findUncolored(current)` | Returns a reachable node with color 0, or null. Stops at null or visited nodes. Marks before checking the color. |
+| TODO 7: `Solver.nextUncolored(start)` | Clears visit marks, then starts a fresh uncolored-node search. |
+| TODO 8: `Solver.colorFour(start)` | Tries colors 1–4 recursively. True leaves a complete valid coloring. False undoes this call's attempted choices. Preserves earlier choices during recursion. |
 
-Complete four TODO tasks in `src/MapDriver.java`:
+The supplied `Solver.fourColor(start)` clears colors before a full run. It calls `colorFour` and clears visit marks afterward. Recursive calls use `colorFour`, so earlier choices remain in place.
 
-| Task | Responsibility |
-|---|---|
-| TODO 1, in `build` | A `Scanner` reads the three tokens from each line. |
-| TODO 2, `find(current, name)` | Returns the node named `name` that can be reached from `current`, or `null`. It marks each node it reaches as visited and does not search from a visited node again. `current` is `null` before the first line. |
-| TODO 3, `clearVisited(current)` | Sets visited to false on every node that `find` marked. `current` can be `null`. |
-| TODO 4, in `build` | Gives `first` and `second` their Node objects and connects them. Search from `start` for each name. Call `clearVisited(start)` after each search. Create a new Node only when `find` returns `null`. |
-
-The supplied code remembers the first line's first node as `start`. A completed map is represented by that one node reference. Keep the supplied checks and return statement in `build`.
+The supplied file loop uses `map.hasNext()` and `map.next()`. `hasNext()` says whether a connection line remains. `next()` returns that line and advances the reader. MAP does not build nodes or connections.
 
 `Node` is one implementation of a region. Its storage is supplied code.
 

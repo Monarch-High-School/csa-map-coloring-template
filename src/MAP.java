@@ -104,6 +104,19 @@ public class MAP {
             }
         }
     }
+    /** Supplied final check, after validateBuild has collected the actual graph. */
+    public void validateColoring(int limit) {
+        for (int i = 0; i < nodeCount; i++) {
+            Node node = nodes[i];
+            if (node.getColor() < 1 || node.getColor() > limit)
+                throw new IllegalStateException(node.getName() + " is not colored from 1 through " + limit + ".");
+            for (int j = 0; j < node.getNeighborCount(); j++)
+                if (node.getColor() == node.getNeighbor(j).getColor())
+                    throw new IllegalStateException("Color conflict: " + node.getName()
+                        + " <-> " + node.getNeighbor(j).getName());
+        }
+    }
+
     /** Lists every object reachable from start. Uses its own list, not the visit marks. */
     private void collectFrom(Node start) {
         nodeCount = 0;
