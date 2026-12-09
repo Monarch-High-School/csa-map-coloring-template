@@ -1,23 +1,23 @@
 # Supplied code and student methods
 
-`MAP.java`, `Node.java`, `GraphView.java`, `ColorTools.java`, and `CheckpointTests.java` are supplied. Do not edit them. The file loop, starting-node reference, command-line driver, and full-run coloring wrapper are also supplied.
+`MAP.java`, `Node.java`, `ColorTools.java`, `CheckpointTests.java`, and the `viewer/` assets are supplied. Do not edit them. The file loop, starting-node reference and command-line driver are also supplied.
 
-The eight TODOs appear in dependency order in `MapDriver.java` and `Solver.java`.
+Complete the six numbered TODOs in `MapDriver.java` and `Solver.java`. TODOs 1 and 4 are inside `build`.
 
 | Method | Contract |
 |---|---|
-| TODO 1: `MapDriver.readConnection(line)` | Returns the three Scanner tokens in the supplied array: first name, arrow, second name. |
+| TODO 1: inside `MapDriver.build(map)` | Reads firstName and secondName from the current line. Skips `<->` without storing it. |
 | TODO 2: `MapDriver.find(current, name)` | Returns the same named Node object reachable from current, or null. Stops at null or visited nodes. Marks before checking the name. |
-| TODO 3: `MapDriver.clearVisited(current)` | Clears marks left by a search. Stops at null or an unmarked node. Preserves colors. |
+| TODO 3: `MapDriver.clearVisited(current)` | Clears marks left by a search throughout the graph. Call with start. Preserves names, connections, and colors. |
 | TODO 4: `MapDriver.build(map)` | Reuses existing nodes, creates missing nodes, and connects both names on each line. Clears marks after each search. Returns the supplied starting reference. |
-| TODO 5: `Solver.canUseColor(node, color)` | Returns whether no neighbor uses the candidate color. Does not change colors. |
-| TODO 6: `Solver.findUncolored(current)` | Returns a reachable node with color 0, or null. Stops at null or visited nodes. Marks before checking the color. |
-| TODO 7: `Solver.nextUncolored(start)` | Clears visit marks, then starts a fresh uncolored-node search. |
-| TODO 8: `Solver.colorFour(start)` | Tries colors 1–4 recursively. True leaves a complete valid coloring. False undoes this call's attempted choices. Preserves earlier choices during recursion. |
+| TODO 5: `MapDriver.printColors(current)` | Recursively prints each reachable region once as `name: color -> neighbors`, including color 0 and every actual neighbor name, separated by spaces. For no neighbors, end the line after `->`. Prints nothing for null. Preserves colors and connections. |
+| TODO 6: `Solver.fourColor(start)` | Uses recursion to find a coloring with colors 1–4. Returns true with a valid coloring, or false when none exists. Preserves nodes and connections. |
 
-The supplied `Solver.fourColor(start)` clears colors before a full run. It calls `colorFour` and clears visit marks afterward. Recursive calls use `colorFour`, so earlier choices remain in place.
+Students choose the solver's helpers and traversal. Only `fourColor(Node start)` is required for this task.
+The tests call that method and check its results, including repeated calls and a graph with no four-coloring.
+Recursion is a code-review requirement. The tests do not require particular helper methods or visit-mark behavior.
 
-The supplied file loop uses `map.hasNext()` and `map.next()`. `hasNext()` says whether a connection line remains. `next()` returns that line and advances the reader. MAP does not build nodes or connections.
+The supplied loop uses `map.hasNext()`. In TODO 1, `map.next()` returns the next connection line and advances the reader. MAP does not build nodes or connections.
 
 `Node` is one implementation of a region. Its storage is supplied code.
 
@@ -39,6 +39,9 @@ Use the `.txt` extension. Each line has two different names and `<->`, separated
 
 Each line after the first must include a region from an earlier line. Then a search from `start` can reach every region that is already on the map. MAP stops with the line number when a line breaks this rule. Move that line after a line that names one of its regions.
 
-Names are case-sensitive. Use letters, digits, underscores or hyphens. Blank lines and whole-line comments starting with `#` are permitted. Duplicate and reversed connections have no extra effect. Each file must describe one connected graph with no isolated nodes.
+Names are case-sensitive. Use letters, digits, underscores or hyphens. Blank lines are permitted. Comments are not permitted. Duplicate and reversed connections have no extra effect. Each file must describe one connected graph with no isolated nodes.
 
-`Scanner connection = new Scanner(line);` creates a Scanner for one line. Use the Scanner documentation to find the method that reads its next token. MAP handles opening the file.
+Inside `build`, `Scanner connection = new Scanner(line);` reads one line. Read the first name, call `connection.next();` to skip `<->`, then read the second name. Index parsing is also permitted. MAP handles opening and checking the file.
+
+`printColors` starts with clear visit marks. The supplied driver calls `clearVisited(start)` before and after printing. Any traversal order is valid.
+Both `build` and `four` print colors. `build` prints zeroes; `four` prints the solver’s colors. Normal runs give no correctness report; the test suite retains its checks.

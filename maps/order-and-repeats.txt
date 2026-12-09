@@ -1,5 +1,3 @@
-# Each line after the first includes a region from an earlier line.
-# A new region can be the first name or the second name.
 A <-> B
 C <-> B
 

@@ -7,6 +7,8 @@ import java.util.Scanner;
  * This class provides lines; the student code finds, creates and connects the nodes.
  */
 public class MAP {
+    private final String sourceName;
+    private final String sourceText;
     private String[] lines = new String[16];
     private int lineCount = 0;
     private int position = 0;
@@ -14,14 +16,18 @@ public class MAP {
     private int nodeCount = 0;
 
     public MAP(String filename) throws FileNotFoundException {
+        sourceName = filename;
+        StringBuilder original = new StringBuilder();
         String[] names = new String[16];
         int nameCount = 0;
         try (Scanner file = new Scanner(new File(filename), "UTF-8")) {
             int lineNumber = 0;
             while (file.hasNextLine()) {
-                String line = file.nextLine().trim();
+                String rawLine = file.nextLine();
+                original.append(rawLine).append("\n");
+                String line = rawLine.trim();
                 lineNumber++;
-                if (line.isEmpty() || line.startsWith("#")) continue;
+                if (line.isEmpty()) continue;
                 String[] parts = line.split("\\s+");
                 if (parts.length != 3 || !parts[1].equals("<->")
                         || !parts[0].matches("[A-Za-z0-9_-]+")
@@ -45,6 +51,7 @@ public class MAP {
                 lines[lineCount++] = line;
             }
         }
+        sourceText = original.toString();
         if (lineCount == 0) throw new IllegalArgumentException(filename + ": no connections found.");
     }
     private static boolean contains(String[] names, int count, String name) {
@@ -56,6 +63,8 @@ public class MAP {
         if (!hasNext()) throw new java.util.NoSuchElementException("No more connection lines.");
         return lines[position++];
     }
+    public String getSourceName() { return sourceName; }
+    public String getSourceText() { return sourceText; }
     // Support methods for the viewer and tests. Students need not use these.
     // validateBuild fills this list with the nodes reachable from the student's start node.
     public int getNodeCount() { return nodeCount; }

@@ -1,5 +1,3 @@
-# Replace this example with the connections from your paper map.
-# Each line after the first includes a region from an earlier line.
 North <-> Center
 Center <-> South
 South <-> North

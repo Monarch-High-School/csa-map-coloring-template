@@ -11,7 +11,7 @@
   ],
   "portsAttributes": {
     "8000": {
-      "label": "Graph visualization",
+      "label": "Two-map color check",
       "onAutoForward": "openBrowser"
     }
   },
