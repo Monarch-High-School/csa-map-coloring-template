@@ -37,6 +37,17 @@ Use this same command after every change. The suite lists passing checks and a t
 
 The checks supply small Node graphs to test search and coloring methods. These graphs let you check a method without relying on unfinished file construction. TODO 4 checks your own build against the exact file connections. TODO 6 checks valid colorings, repeated calls and a graph with no four-coloring. Solver tests call only `fourColor` and check results. Review the code for recursion. They do not assign grades.
 
+## Extra checks for TODOs 2 and 3
+
+Add `StarterChecks.java` from the template's main folder to the same location in your own copy, beside `run.sh`.
+
+```bash
+javac -d . src/*.java StarterChecks.java
+java StarterChecks
+```
+
+The file reports seven `find` checks and six `clearVisited` checks separately. These checks work before `build` is complete.
+
 ## After TODO 5: print the graph's colors
 
 ```bash
